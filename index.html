@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duelground - Kumpulan Tips Bertarung</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #9b59b6;
+            --primary-bright: #c39bd3;
+            --primary-glow: #8e44ad;
+            --accent: #d7bde2;
+            --accent2: #e8daef;
+            --gold: #f0e68c;
+            --gold-bright: #ffd700;
+            --bg-dark: #0d0d14;
+            --bg-card: #16161f;
+            --bg-card2: #1c1c2b;
+            --bg-card3: #211e30;
+            --text: #e8e8f0;
+            --text-muted: #9090b0;
+            --red: #e74c3c;
+            --green: #2ecc71;
+            --border: rgba(155, 89, 182, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ─── Background FX ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(138,43,226,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(100,0,200,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(75,0,130,0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ─── Password Screen ─── */
+        #password-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at center, #1a0a2e 0%, #0d0d14 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            gap: 0;
+        }
+
+        .lock-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+            animation: pulse-lock 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-lock {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(155,89,182,0.4)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(155,89,182,0.9)); }
+        }
+
+        #password-screen h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 28px;
+            color: var(--gold-bright);
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        #password-screen p.sub {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+
+        .input-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        input[type="password"] {
+            padding: 14px 20px;
+            font-size: 17px;
+            font-family: 'Exo 2', sans-serif;
+            width: 300px;
+            background: rgba(155, 89, 182, 0.08);
+            border: 1.5px solid rgba(155,89,182,0.4);
+            border-radius: 10px;
+            color: #fff;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            letter-spacing: 2px;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 18px rgba(155,89,182,0.35);
+        }
+
+        input[type="password"]::placeholder { color: rgba(255,255,255,0.2); letter-spacing: 0; }
+
+        .btn-enter {
+            padding: 13px 40px;
+            font-size: 15px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #7d3c98, #9b59b6);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 4px 20px rgba(155,89,182,0.3);
+        }
+
+        .btn-enter:hover {
+            background: linear-gradient(135deg, #9b59b6, #c39bd3);
+            box-shadow: 0 4px 28px rgba(155,89,182,0.55);
+            transform: translateY(-1px);
+        }
+
+        #error-msg {
+            color: var(--red);
+            font-size: 13px;
+            margin-top: 12px;
+            min-height: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── Main Content ─── */
+        #main-content {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 24px 60px;
+        }
+
+        .hidden { display: none !important; }
+
+        /* ─── Header ─── */
+        .site-header {
+            text-align: center;
+            margin-bottom: 44px;
+            animation: fadeDown 0.7s ease both;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .site-header h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(26px, 5vw, 40px);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            text-shadow: 0 0 30px rgba(255,215,0,0.35);
+            line-height: 1.2;
+        }
+
+        .site-header .tagline {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 18px auto 0;
+        }
+
+        /* ─── Section ─── */
+        .section {
+            margin-bottom: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            animation: fadeUp 0.6s ease both;
+            transition: box-shadow 0.3s;
+        }
+
+        .section:hover {
+            box-shadow: 0 0 30px rgba(155,89,182,0.12);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section:nth-child(1) { animation-delay: 0.05s; }
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.15s; }
+        .section:nth-child(4) { animation-delay: 0.2s; }
+        .section:nth-child(5) { animation-delay: 0.25s; }
+        .section:nth-child(6) { animation-delay: 0.3s; }
+        .section:nth-child(7) { animation-delay: 0.35s; }
+        .section:nth-child(8) { animation-delay: 0.4s; }
+        .section:nth-child(9) { animation-delay: 0.45s; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 22px;
+            background: linear-gradient(90deg, rgba(155,89,182,0.18) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(90deg, rgba(155,89,182,0.28) 0%, transparent 100%);
+        }
+
+        .section-icon {
+            font-size: 22px;
+            width: 36px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary-bright);
+            flex: 1;
+        }
+
+        .toggle-arrow {
+            color: var(--primary);
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+
+        .section.collapsed .toggle-arrow { transform: rotate(-90deg); }
+
+        .section-body {
+            padding: 18px 22px 22px;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s, opacity 0.3s;
+            max-height: 2000px;
+            opacity: 1;
+        }
+
+        .section.collapsed .section-body {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0;
+        }
+
+        /* ─── Tip Items ─── */
+        .tip-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tip-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--bg-card2);
+            border: 1px solid rgba(155,89,182,0.12);
+            border-radius: 9px;
+            padding: 12px 15px;
+            font-size: 15px;
+            line-height: 1.6;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .tip-item:hover {
+            border-color: rgba(155,89,182,0.35);
+            background: var(--bg-card3);
+        }
+
+        .tip-bullet {
+            color: var(--primary);
+            font-size: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        strong, .kw {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(155,89,182,0.2);
+            color: var(--primary-bright);
+            font-size: 11px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            vertical-align: middle;
+            margin-left: 6px;
+        }
+
+        .tag.new { background: rgba(231,76,60,0.2); color: #e07070; }
+        .tag.advanced { background: rgba(255,215,0,0.12); color: var(--gold); }
+
+
+        /* ─── Table (Summary) ─── */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .summary-table th {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary-bright);
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            background: rgba(155,89,182,0.08);
+        }
+
+        .summary-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(155,89,182,0.08);
+            color: var(--text);
+        }
+
+        .summary-table tr:last-child td { border-bottom: none; }
+        .summary-table tr:hover td { background: rgba(155,89,182,0.06); }
+
+        .status-ok { color: var(--green); font-weight: 600; }
+        .status-new { color: #e07070; font-weight: 600; }
+        .status-warn { color: var(--gold); font-weight: 600; }
+
+        /* ─── Footer ─── */
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer .highlight {
+            color: var(--primary-bright);
+            font-weight: 600;
+        }
+
+        .footer .copyright {
+            margin-top: 16px;
+            font-size: 12px;
+            color: rgba(155,89,182,0.5);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 600px) {
+            #main-content { padding: 24px 14px 50px; }
+            .section-header { padding: 14px 16px; }
+            .section-body { padding: 14px 16px 18px; }
+            .tip-item { font-size: 14px; padding: 10px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Password Screen ── -->
+<div id="password-screen">
+    <div class="lock-icon">🔐</div>
+    <h2>Duelground Tips</h2>
+    <p class="sub">Masukkan password untuk melanjutkan</p>
+    <div class="input-wrap">
+        <input type="password" id="pass-input" placeholder="Password..." autofocus>
+    </div>
+    <button class="btn-enter" onclick="checkPassword()">⚔ Masuk</button>
+    <p id="error-msg"></p>
+</div>
+
+<!-- ── Main Content ── -->
+<div id="main-content" class="hidden">
+<div id="main-content-inner">
+
+    <div class="site-header">
+        <h1>⚔ Duelground — Kumpulan Tips Bertarung</h1>
+        <p class="tagline">Panduan Lengkap &amp; Advanced · Edisi Terbaru</p>
+        <div class="header-divider"></div>
+    </div>
+
+    <!-- 1. Parry & Defense -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">🛡️</span>
+            <h2>Parry &amp; Defense</h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Saat musuh <strong>angkat parry</strong> → langsung <strong>hit</strong> — semakin sering mereka parry, semakin besar kepanikan yang terbentuk. Manfaatkan momentum ini.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Saat musuh <strong>dash</strong> → langsung <strong>hit</strong> — selama animasi dash, parry mereka tidak aktif, jadi ini window bersih untuk menyerang.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Parry sebelum menyerang</strong> — selalu tutupi celah pembukaanmu sendiri sebelum melancarkan serangan pertama.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Setelah block/parry berhasil → <strong>jangan langsung attack</strong>. Beri delay sebentar, baca reaksi lawan, baru serang. Serangan terburu-buru mudah di-read.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Kena parry di opening? → <strong>Dash mundur</strong>, bukan maju atau samping. Jauhi zona pukul lawan, lalu baca pola selanjutnya.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Jika <strong>Shield/Posture di bawah 50%</strong> → mundur segera. Jangan paksa maju karena satu hit saat posture kritis bisa langsung break dan memberi lawan kesempatan finisher.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Posture sendiri kritis? → <strong>Prioritaskan dodge saja</strong>, bukan parry. Satu kesalahan parry saat posture rendah = langsung break. Fokus ke recovery dulu.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. Parry Baiting (NEW) -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">🎭</span>
+            <h2>Parry Baiting <span class="tag new">New</span></h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Fake pressure</strong>: pura-pura mau menyerang → cancel/delay → tunggu lawan parry lebih dulu → saat mereka dalam animasi cooldown parry → <strong>langsung hit</strong>. Ini salah satu teknik paling mematikan.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Lawan yang <strong>sering parry/spam parry</strong> sangat rentan di-bait. Lakukan fake pressure 2–3 kali berturut-turut untuk membangun kebiasaan mereka, lalu abuse dengan serangan nyata saat mereka terlanjur parry.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Step-in lalu step-out</strong>: masuk ke range serang → lawan parry → kamu keluar → tunggu cooldown mereka habis → masuk lagi dan hit. Efektif untuk menguras stamina mental lawan.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Kombinasikan bait dengan <strong>switch tempo</strong>: setelah dua kali fake, ganti menjadi serangan nyata dengan timing berbeda. Lawan akan bingung membaca pola aslimu.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Jangan over-bait — kalau lawan sadar dan mulai berhenti parry duluan, ubah strategi. Bait hanya efektif kalau lawan tidak sadar sedang di-condition.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. Combo & Attack Timing -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">⚡</span>
+            <h2>Combo &amp; Attack Timing</h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Opening attack: <strong>delay di hit ke-2</strong> — jangan langsung combo penuh. Ini membuat lawan sulit membaca kapan gelombang serangan berikutnya datang.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Kalau opening pertama tidak kena parry → <strong>lanjutkan combo</strong> dengan percaya diri. Momentum ada di pihakmu.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Mix tempo</strong> combo: variasikan delay, switch antara light–heavy, jangan spam satu pola. Predictability adalah musuh terbesar attacker.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Gunakan <strong>Heavy Attack</strong> hanya untuk finishing atau saat lawan sedang panik/stunned — heavy lebih mudah di-parry saat lawan dalam kondisi siap.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Jump Attack</strong> → tahan delay saat turun. Efek ini mengacaukan timing parry lawan karena kebanyakan player parry saat kamu melompat, bukan saat landing.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Counter jump attack lawan → <strong>jump attack balik sebelum mereka mendarat</strong> (clash mid-air). Tapi jika terlambat, gunakan alternatif: dash masuk ke bawah mereka saat di udara sehingga mereka mendarat di belakangmu, lalu balik dan hit.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4. Posture Management (NEW) -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">💠</span>
+            <h2>Posture &amp; Shield Management <span class="tag advanced">Advanced</span></h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Abuse posture lawan yang rendah</strong>: kalau posture lawan sudah di bawah 30%, jangan beri jeda. Tekan terus tanpa henti untuk force break — satu break besar lebih valuable dari panjangnya durasi fight.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Posturmu sendiri rendah? → <strong>Jangan parry sama sekali</strong>. Satu parry yang gagal saat posture kritis = instant break. Fokus ke dodge/block pasif saja sambil recovery.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Pahami <strong>kecepatan regenerasi posture</strong>: posture pulih saat kamu tidak kena hit. Jadi saat mundur untuk recovery, pastikan benar-benar aman dari hit ringan sekalipun.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Pantau bar posture lawan secara aktif</strong>, bukan hanya HP. Lawan yang HP-nya masih tinggi tapi posturnya kritis jauh lebih mudah di-break daripada lawan yang HP-nya rendah tapi posturnya penuh.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Perfect Parry = <strong>posture break besar</strong> pada lawan + window punish yang lebar. Pelajari timing perfect parry sebagai investasi jangka panjang.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5. Movement & Positioning -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">🎯</span>
+            <h2>Movement &amp; Positioning</h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Control the center</strong> selalu — siapa yang menguasai tengah arena mengontrol jarak, angle serangan, dan pilihan escape lawan.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Saat <strong>dikejar</strong>: jangan sampai terpojok ke pinggir. Dash ke tengah arena dan reorganize posisi.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Saat <strong>mengejar</strong>: tetap di tengah agar lawan terdesak ke tepi — di tepi, pilihan gerak mereka terbatas.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Chase dengan <strong>zigzag/curve</strong>, jangan lurus — lari lurus mudah diprediksi dan mudah di-hit saat lawan berbalik.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Mendekat selalu sambil <strong>siap parry/block</strong> — jangan pernah approach dengan tangan kosong terbuka.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Counter jump attack via udara: jika kamu terlambat, <strong>dash masuk ke bawah lawan</strong> saat mereka di udara → mereka landing di belakangmu → balik dan punish. Teknik ini sering mengejutkan lawan.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 6. Anti-Jump Attack (NEW) -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">🦅</span>
+            <h2>Anti-Jump Attack <span class="tag new">New</span></h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Jump attack balik</strong> sebelum mereka mendarat (clash di udara) — opsi paling agresif dan mematikan kalau timing pas.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Dash ke bawah lawan</strong> saat mereka sedang di udara → mereka landing di belakangmu → langsung balik dan hit. Efektif karena kebanyakan jump attacker tidak siap di-follow dari arah balik.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Parry tepat di titik landing</strong> — window parry di momen landing cukup lebar. Ini opsi paling aman jika kamu ragu soal timing clash di udara.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Jika tidak yakin, <strong>mundur jauh</strong> saat melihat lawan melompat — biarkan mereka landing tanpa mengenaimu, lalu punish animasi recovery landing mereka.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 7. Reset Situation (NEW) -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">🔄</span>
+            <h2>Reset Situation <span class="tag new">New</span></h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Kena combo buruk? → <strong>Dash menjauh dan tunggu posture pulih penuh</strong> dulu. Jangan terburu-buru balik menyerang — itu jebakan yang membuat kebanyakan player double-punished.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Tunggu minimum 2 detik</strong> setelah recovery sebelum kembali ke offense. Waktu ini cukup untuk membaca apakah lawan akan mengejar atau justru menunggu.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Kalau lawan mengejar saat kamu reset → gunakan momentum mereka: <strong>block/parry saat mereka datang</strong> daripada terus mundur. Jangan reset sambil berlari tanpa rencana.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Reset juga berlaku secara mental — kalau kamu sedang tilted atau terlalu reaktif, <strong>mundur ke neutral stance</strong> dan observe selama beberapa detik sebelum re-engage.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8. Advanced Techniques -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">🔱</span>
+            <h2>Advanced Techniques</h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Dash + Attack</strong> langsung setelah dodge — ini combo starter yang kuat karena lawan biasanya masih dalam animasi recovery dari serangan yang baru di-dodge.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Advance selalu dalam <strong>guard/block stance</strong> — jangan pernah approach terbuka.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Setelah kena parry di opening + sudah dash mundur → langsung pilih: <strong>light/heavy attack</strong> atau <strong>jump attack</strong> berdasarkan jarak dan kondisi posture.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Perfect Parry</strong> = posture break besar + window punish lebar. Pelajari timing ini sebagai investasi skill jangka panjang yang mengubah permainan.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 9. Ultimate & Resource -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">🌟</span>
+            <h2>Ultimate &amp; Resource</h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Pantau <strong>Ultimate bar lawan</strong> (merah). Jika hampir penuh → mundur atau interrupt sebelum mereka bisa menggunakannya.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Waktu terbaik pakai Ultimate: setelah lawan <strong>kena finisher move</strong> — selama animasi finisher, mereka tidak bisa dodge/block sejenak. Ini window paling bersih.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Ultimate setelah <strong>parry sukses</strong> atau saat lawan stunned juga efektif, tapi pastikan jarak cukup dekat agar Ultimate tidak meleset.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Jangan pakai Ultimate saat posture lawan masih penuh</strong> — mudah di-block atau di-dodge. Tunggu posture mereka melemah dulu untuk hasil maksimal.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Bangun Ultimate bar dengan <strong>consistent hit + perfect parry</strong>. Setiap perfect parry memberi kontribusi besar ke pengisian bar.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 10. Read by Weapon (NEW) -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">⚔️</span>
+            <h2>Read by Weapon Type <span class="tag new">New</span></h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Katana</strong> — combo cepat dengan rhythm teratur dan pattern yang konsisten. Mudah di-parry setelah kamu hafal ritme-nya. Lawan Katana: bersabar, biarkan mereka commit ke combo, lalu parry di hit ke-2 atau ke-3.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Dual Daggers</strong> — serangan cepat dan banyak dalam satu combo. Jangan coba parry semua hit — tunggu momentum yang tepat (biasanya di jeda antara string pertama dan kedua) dan parry di sana saja.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Naginata / Spear</strong> — range sangat panjang, berbahaya jika lawan maju lurus. Counter: <strong>dash ke samping</strong> (bukan mundur) lalu immediately hit saat mereka masih dalam recovery swing. Mundur lurus hanya membuat mereka re-engage dengan mudah.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Secara umum: <strong>pelajari pola tiap senjata</strong> di Lobby dulu sebelum ranked. Satu sesi practice vs senjata baru jauh lebih valuable daripada belajar di tengah ranked yang sebenarnya.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 11. Mind Game & Psikologi -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">🧠</span>
+            <h2>Mind Game &amp; Psikologi</h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Conditioning</strong>: tes gaya lawan di awal ronde, identifikasi habit mereka, lalu abuse secara konsisten setelahnya.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Jangan over-rely pada satu teknik. <strong>Parry spam, jump spam, heavy spam</strong> — semua bisa dibaca dan di-counter kalau terlalu sering.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Lawan agresif → <strong>mundur sambil kasih hit ringan</strong> untuk keep pressure tanpa overcommit. Biarkan mereka kelelahan sendiri.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Kalah ronde pertama? → <strong>Jangan terburu-buru di ronde 2</strong>. Ini jebakan mental paling umum. Tarik napas, ganti pendekatan — kalau tadi agresif, coba lebih defensive dan sebaliknya.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Psychological reset</strong>: kalau kamu sedang tilted atau terlalu emosi, sadar dulu bahwa itu yang terjadi. Satu detik kesadaran bisa mengubah sisa pertandingan.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Selalu adaptasi</strong>. Tidak ada build atau strategi yang bekerja 100% di semua situasi. Fleksibilitas adalah skill tertinggi.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 12. Tips Tambahan & Pemula -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">📌</span>
+            <h2>Tips Tambahan &amp; Pemula</h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <ul class="tip-list">
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Latihan di <strong>Lobby</strong> (area aman) sebelum ranked — jangan belajar di tengah match kompetitif.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Mulai dengan <strong>Katana</strong> — senjata paling seimbang dari segi speed, range, dan damage. Ideal untuk membangun fondasi.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span>Prioritaskan skill ini dulu secara berurutan: (1) <strong>Timing Parry</strong> → (2) <strong>Positioning</strong> → (3) <strong>Combo Mixing</strong>. Jangan loncat-loncat.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Rekam atau review gameplay sendiri</strong> — banyak kesalahan yang tidak terasa saat bermain tapi terlihat jelas saat ditonton ulang.</span></li>
+                <li class="tip-item"><span class="tip-bullet">◆</span><span><strong>Konsisten latihan</strong> jauh lebih efektif daripada sesi panjang tapi jarang. 30 menit setiap hari lebih baik dari 5 jam sekali seminggu.</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Summary Table -->
+    <div class="section">
+        <div class="section-header" onclick="toggleSection(this)">
+            <span class="section-icon">📊</span>
+            <h2>Status Kelengkapan Tips</h2>
+            <span class="toggle-arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Status</th>
+                        <th>Catatan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Parry &amp; Defense</td><td class="status-ok">✅ Lengkap</td><td>Sudah ditambah detail posture kritis</td></tr>
+                    <tr><td>Parry Baiting</td><td class="status-ok">✅ Baru ditambah</td><td>Teknik paling advanced di file ini</td></tr>
+                    <tr><td>Combo &amp; Timing</td><td class="status-ok">✅ Lengkap</td><td>Sudah ada detail delay &amp; anti-jump</td></tr>
+                    <tr><td>Posture Management</td><td class="status-ok">✅ Baru ditambah</td><td>Termasuk abuse posture lawan</td></tr>
+                    <tr><td>Movement &amp; Positioning</td><td class="status-ok">✅ Lengkap</td><td>Termasuk teknik dash ke bawah</td></tr>
+                    <tr><td>Anti-Jump Attack</td><td class="status-ok">✅ Baru ditambah</td><td>3 opsi counter lengkap</td></tr>
+                    <tr><td>Reset Situation</td><td class="status-ok">✅ Baru ditambah</td><td>Termasuk aspek mental reset</td></tr>
+                    <tr><td>Advanced Techniques</td><td class="status-ok">✅ Lengkap</td><td>Perfect Parry, dash attack</td></tr>
+                    <tr><td>Ultimate &amp; Resource</td><td class="status-ok">✅ Diperluas</td><td>Termasuk timing finisher</td></tr>
+                    <tr><td>Read by Weapon</td><td class="status-ok">✅ Baru ditambah</td><td>Katana, Dual Daggers, Naginata</td></tr>
+                    <tr><td>Mind Game &amp; Psikologi</td><td class="status-ok">✅ Diperluas</td><td>Termasuk psychological reset</td></tr>
+                    <tr><td>Tips Pemula</td><td class="status-ok">✅ Lengkap</td><td>Urutan prioritas skill jelas</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><span class="highlight">Simpan tips ini, baca berulang, lalu langsung praktekkan di lobby.</span><br>
+        Konsisten latihan = cepat naik rank ⚔️</p>
+        <p class="copyright">© Copyright by RAD_BM · All Rights Reserved · Duelground Tips v2.0</p>
+    </div>
+
+</div>
+</div>
+
+<script>
+    const correctPassword = "RAD_BM";
+
+    function checkPassword() {
+        const input = document.getElementById("pass-input").value;
+        const errorMsg = document.getElementById("error-msg");
+        if (input === correctPassword) {
+            const ps = document.getElementById("password-screen");
+            ps.style.opacity = "0";
+            ps.style.transition = "opacity 0.4s ease";
+            setTimeout(() => {
+                ps.style.display = "none";
+                const mc = document.getElementById("main-content");
+                mc.classList.remove("hidden");
+                mc.style.opacity = "0";
+                mc.style.transition = "opacity 0.5s ease";
+                requestAnimationFrame(() => { mc.style.opacity = "1"; });
+            }, 400);
+        } else {
+            errorMsg.textContent = "Password salah! Coba lagi.";
+            const inp = document.getElementById("pass-input");
+            inp.value = "";
+            inp.classList.add("shake");
+            inp.focus();
+            setTimeout(() => inp.classList.remove("shake"), 500);
+        }
+    }
+
+    document.getElementById("pass-input").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") checkPassword();
+    });
+
+    function toggleSection(header) {
+        const section = header.closest(".section");
+        section.classList.toggle("collapsed");
+    }
+
+</script>
+
+<style>
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+.shake { animation: shake 0.4s ease; border-color: var(--red) !important; }
+</style>
+
+</body>
+</html>
